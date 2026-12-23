@@ -642,6 +642,15 @@ You can now use this Currency instead of a currency code:
 $money = Money::of('0.123', $bitcoin); // XBT 0.12300000
 ```
 
+The default scale is not limited to the precision of a float or a 64-bit integer: amounts are stored as `BigDecimal`. Nano (XNO), for instance, is divided into 10^30 *raw*, so it is a currency with a scale of 30:
+
+```php
+$nano = new Currency('XNO', null, 'Nano', 30);
+
+$money = Money::ofMinor('1000000000000000000000000000000', $nano); // XNO 1.000000000000000000000000000000
+$money->getMinorAmount(); // 1000000000000000000000000000000
+```
+
 > [!WARNING]
 > Do not create multiple `Currency` instances with the same currency code but different data. The library identifies currencies by code, so conflicting instances used together may lead to undefined behaviour.
 
