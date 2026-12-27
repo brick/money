@@ -315,6 +315,7 @@ Several allocation modes are available. For example, given `1.00 USD` allocated 
 | Mode                                                                                                                                         | Result                         |
 |----------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------|
 | `FloorToFirst`<br><sub>Proportional floor amounts, remainder distributed to first allocatees (Martin Fowler method)</sub>                    | `0.34`, `0.50`, `0.16`         |
+| `FloorToFirstNonZero`<br><sub>Like `FloorToFirst`, but skips zero ratios when distributing the remainder</sub>                               | `0.34`, `0.50`, `0.16`         |
 | `FloorToLargestRemainder`<br><sub>Proportional floor amounts, remainder distributed to largest fractional remainders (Hamilton method)</sub> | `0.33`, `0.50`, `0.17`         |
 | `FloorToLargestRatio`<br><sub>Proportional floor amounts, remainder distributed to largest ratios</sub>                                      | `0.33`, `0.51`, `0.16`         |
 | `FloorSeparate`<br><sub>Proportional floor amounts, remainder returned as a separate last element</sub>                                      | `0.33`, `0.50`, `0.16`, `0.01` |
