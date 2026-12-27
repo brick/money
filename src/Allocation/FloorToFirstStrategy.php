@@ -7,7 +7,6 @@ namespace Brick\Money\Allocation;
 use Brick\Math\BigInteger;
 
 use function array_keys;
-use function assert;
 
 /**
  * @internal
@@ -40,8 +39,9 @@ final readonly class FloorToFirstStrategy extends AbstractFloorAbsorbStrategy
             }
         }
 
-        // Money::allocate() rejects all-zero ratios.
-        assert($nonZero !== []);
+        if ($nonZero === [] || $zero === []) {
+            return array_keys($ratios);
+        }
 
         return [...$nonZero, ...$zero];
     }
