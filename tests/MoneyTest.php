@@ -413,6 +413,14 @@ class MoneyTest extends AbstractTestCase
             [[100, 'USD'], [BigRational::of('1/3'), BigRational::of('2/7')], AllocationMode::FloorToFirst, ['USD 53.85', 'USD 46.15']],
             [[100, 'USD'], [BigRational::of('2/7'), BigRational::of('1/3')], AllocationMode::FloorToFirst, ['USD 46.16', 'USD 53.84']],
 
+            [[1, 'USD'], [0, 2, 1], AllocationMode::FloorToFirst, ['USD 0.01', 'USD 0.66', 'USD 0.33']],
+
+            // FloorToFirstNonZero: skip zero ratios while preserving the original order.
+            [[1, 'USD'], [0, 2, 1], AllocationMode::FloorToFirstNonZero, ['USD 0.00', 'USD 0.67', 'USD 0.33']],
+            [['0.02', 'USD'], [1, 0, 1, 1], AllocationMode::FloorToFirstNonZero, ['USD 0.01', 'USD 0.00', 'USD 0.01', 'USD 0.00']],
+            [[-1, 'USD'], [0, 1, 2], AllocationMode::FloorToFirstNonZero, ['USD 0.00', 'USD -0.34', 'USD -0.66']],
+            [[1, 'USD'], [2, 3, 1], AllocationMode::FloorToFirstNonZero, ['USD 0.34', 'USD 0.50', 'USD 0.16']],
+
             // FloorToLargestRemainder (Hamilton): remainder to allocatees with the largest fractional parts.
             [[1, 'USD'], [2, 3, 1], AllocationMode::FloorToLargestRemainder, ['USD 0.33', 'USD 0.50', 'USD 0.17']],
             [['99.99', 'USD'], [100], AllocationMode::FloorToLargestRemainder, ['USD 99.99']],

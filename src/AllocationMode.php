@@ -28,6 +28,13 @@ enum AllocationMode
     case FloorToFirst;
 
     /**
+     * Like FloorToFirst, but skips zero ratios when distributing the remainder.
+     *
+     * For example, allocating USD 1.00 by [0, 2, 1] yields [USD 0.00, USD 0.67, USD 0.33].
+     */
+    case FloorToFirstNonZero;
+
+    /**
      * Each allocatee receives a proportional floor amount; the remainder is distributed one step at a time to the
      * allocatees with the largest fractional remainders (Hamilton method). Ties are broken by original index.
      *
@@ -70,6 +77,7 @@ enum AllocationMode
     {
         return match ($this) {
             AllocationMode::FloorToFirst => new FloorToFirstStrategy(),
+            AllocationMode::FloorToFirstNonZero => new FloorToFirstStrategy(skipZeroRatios: true),
             AllocationMode::FloorToLargestRemainder => new FloorToLargestRemainderStrategy(),
             AllocationMode::FloorToLargestRatio => new FloorToLargestRatioStrategy(),
             AllocationMode::FloorSeparate => new FloorSeparateStrategy(),
