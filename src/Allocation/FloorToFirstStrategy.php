@@ -7,14 +7,19 @@ namespace Brick\Money\Allocation;
 use Brick\Math\BigInteger;
 
 use function array_keys;
+use function assert;
 
 /**
  * @internal
  */
 final readonly class FloorToFirstStrategy extends AbstractFloorAbsorbStrategy
 {
-    public function __construct(private bool $skipZeroRatios = false)
-    {
+    /**
+     * @pure
+     */
+    public function __construct(
+        private bool $skipZeroRatios = false,
+    ) {
     }
 
     protected function prioritizeIndices(BigInteger $amountInSteps, array $ratios): array
@@ -34,6 +39,9 @@ final readonly class FloorToFirstStrategy extends AbstractFloorAbsorbStrategy
                 $nonZero[] = $index;
             }
         }
+
+        // Money::allocate() rejects all-zero ratios.
+        assert($nonZero !== []);
 
         return [...$nonZero, ...$zero];
     }
