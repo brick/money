@@ -520,6 +520,7 @@ final readonly class Money extends AbstractMoney
      * | Method                                    | Result                                           |
      * |-------------------------------------------|--------------------------------------------------|
      * | `AllocationMode::FloorToFirst`            | [`USD 0.34`, `USD 0.50`, `USD 0.16`]             |
+     * | `AllocationMode::FloorToFirstNonZero`     | [`USD 0.34`, `USD 0.50`, `USD 0.16`]             |
      * | `AllocationMode::FloorToLargestRemainder` | [`USD 0.33`, `USD 0.50`, `USD 0.17`]             |
      * | `AllocationMode::FloorToLargestRatio`     | [`USD 0.33`, `USD 0.51`, `USD 0.16`]             |
      * | `AllocationMode::FloorSeparate`           | [`USD 0.33`, `USD 0.50`, `USD 0.16`, `USD 0.01`] |
